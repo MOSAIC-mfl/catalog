@@ -287,10 +287,12 @@ chapters:
     rain; in 1994 and 2013, 142 %. Dry years do not hit everywhere at once: the driest was 2009 in Jhansi, Tikamgarh,
     Niwari and Chhatarpur, 2015 in Damoh and Jabalpur, and 2002 in Mandla. The drought index below weighs that rain
     against the heat of the same months.'
-  status: pending
-  placeholder: The map and the charts of this chapter follow when the SPEI-3 layer is added to this profile.
+  status: ready
   visual:
-    layers: []
+    layers:
+    - spei3
+    time:
+      month: 2015-09
     camera:
       lng: 79.73
       lat: 24.075
@@ -301,6 +303,34 @@ chapters:
       - 25.95
       pitch: 0
       fill: 0.8
+    charts:
+    - builder: monthly
+      title: Landscape-mean SPEI-3, monthly
+      series: series/spei_region.json
+      path:
+      - spei3
+      - monthly
+      decimals: 2
+      height: 150
+      min: -3
+      max: 3
+      y_ticks:
+      - -3
+      - -2
+      - -1
+      - 0
+      - 1
+      - 2
+      - 3
+      provisional: 3
+      reference:
+        value: 0
+        label: normal
+      annotations:
+      - at: 2009-09
+        label: '2009'
+      - at: 2015-09
+        label: '2015'
   numbers:
   - value: 70 %
     label: 'of the mean June–September rainfall fell over the landscape in 2015, the driest monsoon of 1981–2026
@@ -314,7 +344,7 @@ chapters:
       kind: app
       method: CHIRPS v3, % of the 1991–2020 mean
   - value: −1.53
-    label: 'SPEI-3 of September 2015 over the landscape, the lowest of the series (1986: −1.52)'
+    label: 'SPEI-3 of September 2015 over the landscape, the lowest September of the series (1986: −1.52)'
     source:
       kind: app
       method: mean of the cell values; CHIRPS v3 and CHIRTS-ERA5
@@ -387,11 +417,12 @@ chapters:
     cropland gets each winter since 2001: it dipped after the dry monsoons of 2007 and 2015, but not after every
     dry year. In Jhansi, cropland grew from 40.8 % of the district in 2000 to 67.9 % in 2020, while fallow land
     shrank.'
-  status: pending
-  placeholder: The map and the charts of this chapter follow when the IndiaSAT land-cover layer is added to this
-    profile.
+  status: ready
   visual:
-    layers: []
+    layers:
+    - landcover
+    time:
+      year: 2023
     camera:
       lng: 79.73
       lat: 24.075
@@ -402,6 +433,82 @@ chapters:
       - 25.95
       pitch: 0
       fill: 0.8
+    note: "Map: IndiaSAT LULC v4, 2023–24. The chart counts the classes Single Non-Kharif, Double and Triple/Annual/Perennial Cropping; Single Kharif Cropping is shown on the map but not counted."
+    charts:
+    - builder: class-sum
+      title: Area classed as cropped outside the monsoon (classes 9, 10, 11) · Whole landscape
+      series: series/landcover_areas.json
+      zones_path:
+      - zones
+      years_path:
+      - years
+      year_labels_path:
+      - year_labels
+      classes:
+      - 9
+      - 10
+      - 11
+      zone: landscape
+      unit: km²
+      first_year:
+        label: First year
+      multiples:
+        title: By district (part inside the landscape), km²
+        names:
+        - Jhansi
+        - Tikamgarh
+        - Niwari
+        - Chhatarpur
+        - Damoh
+        - Jabalpur
+        - Mandla
+      note: "Classes counted: Single Non-Kharif Cropping (9), Double Cropping (10), Triple/Annual/Perennial Cropping (11) of IndiaSAT LULC v4 — each includes a crop outside the kharif (monsoon) season. Single Kharif Cropping (8) and Crops (5) are not counted. A year runs from July to June. First year of the series: lower in every district; the publisher gives no reason. Compare with care. Pixel areas inside the MOSAIC landscape (for a district, its part inside the landscape) — this app's analysis of IndiaSAT LULC v4 (CoRE Stack, CC BY 4.0), not published figures."
+    - builder: year-lines
+      title: 'Winter greenness on cropland: mean peak NDVI, 1 January – 15 March · Whole landscape'
+      series: series/story_rabi_ndvi.json
+      years_path:
+      - years
+      zone: landscape
+      lines:
+      - name: Landsat 5 and 7
+        path:
+        - zones
+        - '{zone}'
+        - TM_ETM
+        - mean_peak_ndvi
+      - name: Landsat 8 and 9
+        path:
+        - zones
+        - '{zone}'
+        - OLI
+        - mean_peak_ndvi
+        colour: '#c97d1b'
+      left_out:
+        path:
+        - dropped
+        year_field: harvest_year
+        where:
+          zone: '{zone}'
+          sensor:
+          - TM_ETM
+          - OLI
+        label: left out ({valid_share|scale:100|fixed:0} % valid)
+        short: left out
+      decimals: 2
+      height: 180
+      min: 0.1
+      max: 0.9
+      multiples:
+        title: By district (part inside the landscape)
+        names:
+        - Jhansi
+        - Tikamgarh
+        - Niwari
+        - Chhatarpur
+        - Damoh
+        - Jabalpur
+        - Mandla
+      note: "Second chart: winter (rabi) greenness on cropland, harvest years 2001–2025 — this app's analysis. Method (pipeline/ee/ee_62_story_rabi_ndvi.js): Landsat Collection 2 Level-2 surface reflectance (Landsat 5, 7, 8 and 9), NDVI of each scene with cloud, cloud shadow, cirrus and snow masked; for each 30 m cropland pixel the highest NDVI between 1 January and 15 March of the harvest year (the crop sown after the monsoon of the year before). From mid-2003 Landsat 7 images have striped gaps (scan-line corrector failure), one reason some years have fewer valid values. Per district, the area-weighted mean of that peak over the cropland pixels with a valid value. Cropland mask: ESA WorldCover v200, class 40 “Cropland”, of the single year 2021, applied to every year: it is the land that was cropland in 2021, and fields gained or lost over the period are not seen. Rule fixed before the results: a district-year is left out when less than 70 % of its cropland has a valid value (marked “left out”). The two Landsat instrument families measure NDVI slightly differently, so they are drawn as separate lines without a correction; from 2012 the Landsat 5/7 line is Landsat 7 alone. Landsat 7 drifted to an earlier overpass time from 2017 (about 9:00 a.m. by the end of 2021, against 10:00 a.m. in its nominal orbit) and in April 2022 was lowered from the standard 705 km orbit to 697 km, off the standard ground track; it acquired science data until 19 January 2024, so its line ends with harvest year 2023 (USGS). Where the two lines differ more than usual (for example 2022), the Landsat 8/9 line is the one from satellites in the standard orbit and overpass time. From harvest year 2022 Landsat 9 adds its scenes to the Landsat 8/9 line (64–73 scenes a year, against 35–38 before), so a later peak has more chances to be seen clear. The lines set the years side by side; they do not show a trend or a cause."
   numbers:
   - value: 18,853 km²
     label: 'of the landscape classed as cropped outside the monsoon (classes 9–11: single non-kharif, double and

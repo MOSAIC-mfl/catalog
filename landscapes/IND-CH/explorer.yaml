@@ -697,6 +697,252 @@ overlays:
   cell_source: SPI-3 from CHIRPS v3.0 · calibration 1991–2020
   cell_method: SPI-3 from CHIRPS v3.0 · gamma fit (Thom 1958), zero-rain mixed distribution
   area_name: region
+- id: spei3
+  group: Climate
+  title: Drought (SPEI-3)
+  kind: index-grid
+  swatch: '#bf812d'
+  source_ref: spei3
+  grid: climate/app_mosaic/
+  before: extent-mask
+  attribution: SPEI-3 from CHIRPS v3 and CHIRTS-ERA5
+  stack: spei3.tif
+  cells: spei3_cells.bin
+  months: months_spei3
+  scale: 0.01
+  range:
+  - -3
+  - 3
+  ramp: *id009
+  provisional_months: 3
+  basin_series: series/spei_region.json
+  basin_path:
+  - spei3
+  - monthly
+  title_long: SPEI-3 — 3-month precipitation minus reference evapotranspiration, standardized
+  short: SPEI-3
+  calibration: 1991–2020
+  provisional_note: '{from} to {to}: provisional (latest CHIRPS months, may be revised)'
+  provisional_cell_note: The latest 2–3 CHIRPS months may be revised.
+  axis:
+  - −3 dry
+  - +3 wet
+  classes: &id011
+  - max: -2
+    label: extremely dry
+  - max: -1.5
+    label: severely dry
+  - max: -1
+    label: moderately dry
+  - below: 1
+    label: near normal
+  - below: 1.5
+    label: moderately wet
+  - below: 2
+    label: very wet
+  - label: extremely wet
+  legend_notes:
+  - Class limits as for SPI (WMO 2012)
+  source: P − ET0 (Hargreaves–Samani), log-logistic fit, calibration 1991–2020 · 0.05°
+  cell_source: SPEI-3 from CHIRPS v3.0 and CHIRTS-ERA5 · calibration 1991–2020
+  cell_method: >-
+    SPEI-3 (Vicente-Serrano et al. 2010) from CHIRPS v3.0 and CHIRTS-ERA5 · ET0: Hargreaves–Samani ·
+    log-logistic fit · this app's analysis · class limits as for SPI (WMO 2012)
+  area_name: region
+- id: spei12
+  group: Climate
+  title: Drought (SPEI-12)
+  kind: index-grid
+  swatch: '#8a5009'
+  source_ref: spei12
+  grid: climate/app_mosaic/
+  before: extent-mask
+  attribution: SPEI-12 from CHIRPS v3 and CHIRTS-ERA5
+  stack: spei12.tif
+  cells: spei12_cells.bin
+  months: months_spei12
+  scale: 0.01
+  range:
+  - -3
+  - 3
+  ramp: *id009
+  provisional_months: 3
+  basin_series: series/spei_region.json
+  basin_path:
+  - spei12
+  - monthly
+  title_long: SPEI-12 — 12-month precipitation minus reference evapotranspiration, standardized
+  short: SPEI-12
+  calibration: 1991–2020
+  provisional_note: '{from} to {to}: provisional (latest CHIRPS months, may be revised)'
+  provisional_cell_note: The latest 2–3 CHIRPS months may be revised.
+  axis:
+  - −3 dry
+  - +3 wet
+  classes: *id011
+  legend_notes:
+  - Class limits as for SPI (WMO 2012)
+  source: P − ET0 (Hargreaves–Samani), log-logistic fit, calibration 1991–2020 · 0.05°
+  cell_source: SPEI-12 from CHIRPS v3.0 and CHIRTS-ERA5 · calibration 1991–2020
+  cell_method: >-
+    SPEI-12 (Vicente-Serrano et al. 2010) from CHIRPS v3.0 and CHIRTS-ERA5 · ET0: Hargreaves–Samani ·
+    log-logistic fit · this app's analysis · class limits as for SPI (WMO 2012)
+  area_name: region
+- id: landcover
+  group: Land
+  title: Land cover (IndiaSAT v4)
+  kind: year-tiles
+  swatch: '#FF9371'
+  source_ref: landcover
+  before: extent-mask
+  attribution: IndiaSAT LULC v4 (CoRE Stack, CommonsTech Foundation for Participatory Technologies), CC BY 4.0
+  paint:
+    raster-resampling: nearest
+    raster-opacity: 0.85
+  years:
+    '2017': tiles/lulc_2017.pmtiles
+    '2018': tiles/lulc_2018.pmtiles
+    '2019': tiles/lulc_2019.pmtiles
+    '2020': tiles/lulc_2020.pmtiles
+    '2021': tiles/lulc_2021.pmtiles
+    '2022': tiles/lulc_2022.pmtiles
+    '2023': tiles/lulc_2023.pmtiles
+  time_caption: agricultural year from July (IndiaSAT LULC v4)
+  legend:
+    kind: classes
+    title: Land cover, agricultural year from July {year} (IndiaSAT LULC v4)
+    classes: &id012
+    - value: 1
+      name: Built up
+      color: '#ff0000'
+    - value: 2
+      name: Kharif water
+      color: '#74ccf4'
+    - value: 3
+      name: Kharif and rabi water
+      color: '#1ca3ec'
+    - value: 4
+      name: Kharif and rabi and zaid water
+      color: '#0f5e9c'
+    - value: 5
+      name: Crops
+      color: '#f1c232'
+    - value: 6
+      name: Trees
+      color: '#38761d'
+    - value: 7
+      name: Barren land
+      color: '#A9A9A9'
+    - value: 8
+      name: Single Kharif Cropping
+      color: '#BAD93E'
+    - value: 9
+      name: Single Non-Kharif Cropping
+      color: '#f59d22'
+    - value: 10
+      name: Double Cropping
+      color: '#FF9371'
+    - value: 11
+      name: Triple/Annual/Perennial Cropping
+      color: '#b3561d'
+    - value: 12
+      name: Shrubs and Scrubs
+      color: '#a88bbd'
+    - value: 13
+      name: Orchard Plantation
+      color: '#75fd71'
+    source: >-
+      10 m · CC BY 4.0 · class names 0–12 as on core-stack.org/lulc, class 13 from CoRE Stack's layer list ·
+      Shrubs and Scrubs in this app's own colour · Background (0) not drawn
+  inspect:
+    kind: class-at-point
+    asset: query/lulc_{year}.tif
+    classes: *id012
+    title: Land cover at {place}
+    hint: IndiaSAT LULC v4 (CoRE Stack), 10 m, agricultural year July–June
+    area_series:
+      file: series/landcover_areas.json
+      path:
+      - zones
+      - landscape
+      - '{year}'
+      key: value
+      label: Landscape area of class
+      unit: km²
+    note: >-
+      First year of the series (2017–18): the classes that include a crop outside the monsoon (9–11 together)
+      are lower in every district than in any later year; the publisher gives no reason. Compare with care.
+      Areas are this app's analysis of the class rasters (pixel counts), not published figures.
+- id: fires
+  group: Fire
+  title: Active fire detections (VIIRS 375 m)
+  kind: year-tiles
+  swatch: '#f03b20'
+  source_ref: fires
+  before: extent-mask
+  attribution: NASA FIRMS (VIIRS S-NPP 375 m)
+  paint:
+    raster-resampling: nearest
+    raster-opacity: 0.85
+  years:
+    '2012': tiles/fires_2012.pmtiles
+    '2013': tiles/fires_2013.pmtiles
+    '2014': tiles/fires_2014.pmtiles
+    '2015': tiles/fires_2015.pmtiles
+    '2016': tiles/fires_2016.pmtiles
+    '2017': tiles/fires_2017.pmtiles
+    '2018': tiles/fires_2018.pmtiles
+    '2019': tiles/fires_2019.pmtiles
+    '2020': tiles/fires_2020.pmtiles
+    '2021': tiles/fires_2021.pmtiles
+    '2022': tiles/fires_2022.pmtiles
+    '2023': tiles/fires_2023.pmtiles
+    '2024': tiles/fires_2024.pmtiles
+    '2025': tiles/fires_2025.pmtiles
+  time_caption: active fires, calendar year
+  legend:
+    kind: classes
+    title: Active fires — detections per cell, year {year}
+    classes:
+    - value: 1
+      name: 1–4
+      color: '#ffffb2'
+    - value: 2
+      name: 5–9
+      color: '#fed976'
+    - value: 3
+      name: 10–24
+      color: '#feb24c'
+    - value: 4
+      name: 25–49
+      color: '#fd8d3c'
+    - value: 5
+      name: 50–99
+      color: '#f03b20'
+    - value: 6
+      name: 100+
+      color: '#bd0026'
+    source: >-
+      0.05° cell (~5.5 km) · no detection: not coloured · VIIRS S-NPP 375 m: presumed vegetation fires (type 0)
+      of nominal and high confidence; low-confidence detections and static land sources excluded · Thermal
+      anomalies at the satellite pass, not burned area: small or short fires and cloud-covered days are missed;
+      a count is not an area. NASA FIRMS — this app's count.
+  inspect:
+    kind: region-series
+    series: series/fires_region.json
+    regions_path:
+    - by_year
+    default_region: landscape
+    polygons: vectors/fires_click_districts.geojson
+    title: Active fire detections · {region}
+    hint: NASA FIRMS, VIIRS S-NPP 375 m · presumed vegetation fires (type 0), nominal and high confidence
+    unit: detections
+    kpi_year: Detections in {year}
+    hide_upto: true
+    kpi_total: 2012–2025
+    chart_title: Detections per calendar year, {region}
+    meta_fields:
+    - rule
 - id: gsw_occurrence
   group: Water
   title: 'Surface water: occurrence'
