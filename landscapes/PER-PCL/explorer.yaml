@@ -7,24 +7,23 @@ tagline: >-
   · 1981–2026
 data:
   roots:
-    site: https://anaguilarar.github.io/mosaic-ucayali/data/
     hf: https://huggingface.co/datasets/MOSAIC-CGIAR/mosaic-ucayali/resolve/main/
     # base map tiles, cropped to map.max_bounds: GitHub Pages answers a tile request ~10x faster than HF
     mosaic: https://mosaic-mfl.github.io/landscape-data/PER-PCL/
   default_root: hf
   routes:
   - prefix: meta/
-    root: site
+    root: hf
   - prefix: series/
-    root: site
+    root: hf
   - prefix: vectors/
-    root: site
+    root: hf
   - prefix: figures/
-    root: site
+    root: hf
   - prefix: fonts/
-    root: site
+    root: hf
   - path: tiles/osm_basemap.pmtiles
-    root: site
+    root: hf
   - path: tiles/s2_rgb.pmtiles
     root: mosaic
   - path: tiles/terrain.pmtiles
