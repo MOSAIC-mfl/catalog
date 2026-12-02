@@ -25,10 +25,12 @@ temporal:
   update_frequency: unknown
 license: LicenseRef-source-terms
 license_text: >-
-  Free download from the Peruvian government source (MINAM/GEOBOSQUES, SERNANP, INEI); no formal license
-  stated
+  SERNANP's viewer terms: free access; reproducing or distributing the original data needs SERNANP's
+  express authorisation, while derived maps citing SERNANP are allowed (read 2026-11-23). SERNANP's
+  intellectual property rights must be kept.
 access: public
 processing_status: processed
+attribution: 'Source: Servicio Nacional de Áreas Naturales Protegidas por el Estado (SERNANP), Peru'
 contact:
 - organization: Alliance Bioversity-CIAT
   roles:
@@ -37,6 +39,9 @@ contact:
   email: b.rodriguez@cgiar.org
   roles:
   - point-of-contact
+- organization: Servicio Nacional de Áreas Naturales Protegidas por el Estado (SERNANP)
+  roles:
+  - licensor
 data:
 - name: Page at geo.sernanp.gob.pe
   locations:
@@ -46,5 +51,15 @@ data:
   media_type: 'application/x-esri-shapefile'
   file_size: 125 KB
   description: 'Files: Ucayali_Regional_Conservation_Areas.shp (complete shapefile set, 8 files)'
+processing:
+- id: source
+  description: Regional conservation areas of Peru, as published in SERNANP's viewer.
+  derived_from:
+  - title: SERNANP geographic viewer
+    url: https://geo.sernanp.gob.pe/visorsernanp/
+- id: clip
+  description: >-
+    Clipped to the Ucayali department by Alliance Bioversity-CIAT, with simple GIS operations (dissolve,
+    merge) where needed.
 created: '2026-09-15'
-updated: '2026-10-15'
+updated: '2026-12-02'

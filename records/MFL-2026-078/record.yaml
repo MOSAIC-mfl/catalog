@@ -26,10 +26,12 @@ temporal:
   update_frequency: unknown
 license: LicenseRef-source-terms
 license_text: >-
-  Free download from the Peruvian government source (MINAM/GEOBOSQUES, SERNANP, INEI); no formal license
-  stated
+  Free download and use from MINAM's Geoservidor. The terms require keeping MINAM's intellectual property
+  rights (credit the source). As reported by the point of contact on 2026-11-30; the terms text was not
+  checked by MOSAIC.
 access: public
 processing_status: processed
+attribution: 'Source: Ministerio del Ambiente del Perú (MINAM), Geoservidor'
 contact:
 - organization: Alliance Bioversity-CIAT
   roles:
@@ -38,6 +40,9 @@ contact:
   email: b.rodriguez@cgiar.org
   roles:
   - point-of-contact
+- organization: Ministerio del Ambiente (MINAM)
+  roles:
+  - licensor
 data:
 - name: Page at geoservidor.minam.gob.pe
   locations:
@@ -47,5 +52,15 @@ data:
   media_type: 'application/x-esri-shapefile'
   file_size: 7.8 MB
   description: 'Files: Ucayali_Physical_Vulnerability_map.shp (complete shapefile set, 8 files)'
+processing:
+- id: source
+  description: Peru's National Physical Vulnerability map 2011 (MINAM).
+  derived_from:
+  - title: MINAM Geoservidor, data exchange
+    url: https://geoservidor.minam.gob.pe/recursos/intercambio-de-datos/
+- id: clip
+  description: >-
+    Clipped to the Ucayali department and aggregated by province and district by Alliance Bioversity-CIAT,
+    with simple GIS operations (dissolve, merge) where needed.
 created: '2026-09-15'
-updated: '2026-10-15'
+updated: '2026-12-02'
