@@ -1,0 +1,69 @@
+# MOSAIC record (standard v0.2). A data source of the Peru evidence-to-action mapping (source NS-023), registered 2026-12-02 from the mapping's source row, which records what was read at the source on 24 November 2026.
+schema_version: 0.2.0
+id: MFL-2026-146
+title: List of settlements with mobile coverage (OSIPTEL)
+description: >-
+  'Lista de centros poblados con cobertura en la web del OSIPTEL', published by the Organismo Supervisor de Inversión
+  Privada en Telecomunicaciones (OSIPTEL): every populated centre (centro poblado) in OSIPTEL's directory, with the
+  share of its area inside each operator's mobile coverage (Bitel, Claro, Entel, Integratel; 2G to 5G), for
+  guaranteed coverage and for guaranteed coverage plus additional network capacity. Settlements with no coverage
+  are listed too. One list per period, published in parts; Ucayali is in part 2 of the 2026-II list, with 263
+  settlements in Padre Abad province.
+resource_type: dataset
+language:
+- es
+themes:
+- socio-economic-livelihoods
+keywords:
+- mobile coverage
+- telecommunications
+- connectivity
+- populated places
+- centros poblados
+spatial:
+  geography:
+  - PER
+  landscapes:
+  - PER-PCL
+  bbox:
+  - -81.34
+  - -18.35
+  - -68.69
+  - -0.04
+  resolution:
+    text: Populated centre (centro poblado), by operator, technology and coverage type
+temporal:
+  start_date: '2023'
+  text: One list per period, from 2023-IV to 2026-II (seen on 24 November 2026)
+  update_frequency: unknown
+license: LicenseRef-source-terms
+license_text: No formal licence stated on the publication page (checked 24 November 2026). Public download.
+access: public
+contact:
+- organization: Organismo Supervisor de Inversión Privada en Telecomunicaciones (OSIPTEL)
+  roles:
+  - producer
+  - licensor
+  - host
+citation:
+  authors:
+  - organization: Organismo Supervisor de Inversión Privada en Telecomunicaciones (OSIPTEL)
+  date: '2026'
+  title: Lista de centros poblados con cobertura en la web del OSIPTEL, 2026-II
+  publisher: OSIPTEL
+data:
+- name: Publication page (the lists of every period and part)
+  locations:
+  - url: https://www.gob.pe/institucion/osiptel/informes-publicaciones/5683634-lista-de-centros-poblados-con-cobertura-en-la-web-del-osiptel
+  access_method: landing_page
+  kind: tabular
+- name: 2026-II list, part 2 (includes Ucayali)
+  locations:
+  - url: https://cdn.www.gob.pe/uploads/document/file/10538873/5683634-listado-de-cobertura-2026-ii-parte-2.xlsx
+  access_method: download
+  kind: tabular
+  media_type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet
+note: >-
+  The list shows where operators report mobile signal, not whether people have or use internet. Counts depend a lot
+  on the coverage type: guaranteed coverage reaches far fewer settlements than coverage with additional network
+  capacity.
