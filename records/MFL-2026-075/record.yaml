@@ -25,9 +25,12 @@ temporal:
   text: '2025'
   update_frequency: unknown
 license: LicenseRef-source-terms
-license_text: Free download from RAISG; no formal license stated
+license_text: >-
+  RAISG terms: non-profit use, data kept unaltered, RAISG cited (read 2026-11-23). RAISG's intellectual
+  property rights must be kept.
 access: public
 processing_status: processed
+attribution: 'Source: Red Amazónica de Información Socioambiental Georreferenciada (RAISG)'
 contact:
 - organization: Alliance Bioversity-CIAT
   roles:
@@ -36,6 +39,9 @@ contact:
   email: b.rodriguez@cgiar.org
   roles:
   - point-of-contact
+- organization: Red Amazónica de Información Socioambiental Georreferenciada (RAISG)
+  roles:
+  - licensor
 data:
 - name: Page at www.raisg.org
   locations:
@@ -45,5 +51,15 @@ data:
   media_type: 'application/x-esri-shapefile'
   file_size: 5.3 MB
   description: 'Files: Ucayali_Indigenous_Territories.shp (complete shapefile set, 8 files)'
+processing:
+- id: source
+  description: Indigenous territories of the Amazon region published by RAISG.
+  derived_from:
+  - title: RAISG maps
+    url: https://www.raisg.org/es/mapas/
+- id: clip
+  description: >-
+    Clipped to the Ucayali department by Alliance Bioversity-CIAT, with simple GIS operations (dissolve,
+    merge) where needed.
 created: '2026-09-15'
-updated: '2026-10-15'
+updated: '2026-12-02'

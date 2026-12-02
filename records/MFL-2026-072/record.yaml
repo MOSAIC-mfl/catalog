@@ -23,12 +23,10 @@ spatial:
 temporal:
   text: Current boundaries
   update_frequency: unknown
-license: LicenseRef-source-terms
-license_text: >-
-  Free download from the Peruvian government source (MINAM/GEOBOSQUES, SERNANP, INEI); no formal license
-  stated
+license: ODC-By-1.0
 access: public
 processing_status: processed
+attribution: 'Source: Instituto Geográfico Nacional (IGN), Peru'
 contact:
 - organization: Alliance Bioversity-CIAT
   roles:
@@ -37,6 +35,9 @@ contact:
   email: b.rodriguez@cgiar.org
   roles:
   - point-of-contact
+- organization: Instituto Geográfico Nacional (IGN)
+  roles:
+  - licensor
 data:
 - name: Page at www.datosabiertos.gob.pe
   locations:
@@ -54,5 +55,17 @@ data:
   service:
     type: gee
   description: Earth Engine asset projects/mosaic-mfl/assets/mvp/MFL-2026-072; not public yet.
+processing:
+- id: source
+  description: >-
+    Referential limits of Peru at 1:100 000 published by IGN on the national open data portal (dataset
+    "Limites Departamentales", which also holds the district limits file).
+  derived_from:
+  - title: Limites Departamentales (IGN)
+    url: https://www.datosabiertos.gob.pe/dataset/limites-departamentales
+- id: clip
+  description: >-
+    Clipped to the Ucayali department by Alliance Bioversity-CIAT, with simple GIS operations (dissolve,
+    merge) where needed.
 created: '2026-09-15'
-updated: '2026-10-15'
+updated: '2026-12-02'
