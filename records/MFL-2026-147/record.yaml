@@ -1,0 +1,70 @@
+# MOSAIC record (standard v0.2). A data source of the Peru evidence-to-action mapping (source NS-024), registered 2026-12-02 from the mapping's source row, which records what was read at the source on 1 December 2026.
+schema_version: 0.2.0
+id: MFL-2026-147
+title: Local road network of Peru, December 2018 (MTC)
+description: >-
+  'Red vial vecinal', the national layer of the local (neighbourhood) road network of Peru's Ministerio de
+  Transportes y Comunicaciones (MTC), as at December 2018, from the ministry's road-network downloads. Each road
+  segment has its length, width, surface type, condition, department and province (fields LONGITUD, ANCHO,
+  SUPERFIC_L, ESTADO_L, DEPARTAMEN, PROVINCIA). The 2018 file holds 42,981 segments: 277 in Ucayali, of which 73
+  (309 km) in Padre Abad province. National and departmental roads are separate layers from the same ministry.
+resource_type: dataset
+language:
+- es
+themes:
+- socio-economic-livelihoods
+keywords:
+- roads
+- local road network
+- red vial vecinal
+- transport
+- access
+spatial:
+  geography:
+  - PER
+  landscapes:
+  - PER-PCL
+  bbox:
+  - -81.34
+  - -18.35
+  - -68.69
+  - -0.04
+  resolution:
+    text: Road segment (line), with department and province
+temporal:
+  date: '2018'
+  text: December 2018, the latest year on the download page on 1 December 2026; earlier years (2014-2017) are linked as a web service
+  update_frequency: unknown
+license: LicenseRef-source-terms
+license_text: No formal licence stated on the download page (checked 1 December 2026). Public download.
+access: public
+contact:
+- organization: Ministerio de Transportes y Comunicaciones (MTC)
+  roles:
+  - producer
+  - licensor
+  - host
+citation:
+  authors:
+  - organization: Ministerio de Transportes y Comunicaciones (MTC)
+  date: '2018'
+  title: Red vial vecinal (diciembre 2018)
+  publisher: MTC
+data:
+- name: Download page of MTC's statistics (road networks by year)
+  locations:
+  - url: https://portal.mtc.gob.pe/estadisticas/descarga.html
+  access_method: landing_page
+  kind: vector
+  geometry_type: line
+- name: Local road network, December 2018 (shapefile, WGS84)
+  locations:
+  - url: https://portal.mtc.gob.pe/estadisticas/files/shapefiles/red_vial_vecinal_dic18.zip
+  access_method: download
+  kind: vector
+  geometry_type: line
+  media_type: application/zip
+  file_size: 192 MB
+note: >-
+  No district field: segments carry department and province only, so districts need clipping. The 2014-2017
+  web-service links (mtcgeo2.mtc.gob.pe) did not respond on 1 December 2026.

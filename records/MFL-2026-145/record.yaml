@@ -1,0 +1,81 @@
+# MOSAIC record (standard v0.2). A data source of the Peru evidence-to-action mapping (source NS-022), registered 2026-12-02 from the mapping's source row, which records what was read at the source on 1 December 2026.
+schema_version: 0.2.0
+id: MFL-2026-145
+title: 'Protected natural areas of Peru: national, regional and private conservation areas (SERNANP map service)'
+description: >-
+  'Áreas Naturales Protegidas', the official boundaries of Peru's protected areas published by the Servicio Nacional
+  de Áreas Naturales Protegidas por el Estado (SERNANP) as an ArcGIS REST map service in four layers: national
+  protected areas (definitive and transitional), regional conservation areas (ACR) and private conservation areas
+  (ACP). Each area has its legal boundary, its legal area and the legal act that created it. The same layers are in
+  the SERNANP viewer (GEO ANP). National coverage; an area can be cut by province or district.
+resource_type: dataset
+language:
+- es
+themes:
+- biodiversity-ecosystems
+keywords:
+- protected areas
+- áreas naturales protegidas
+- regional conservation areas
+- private conservation areas
+- legal boundaries
+spatial:
+  geography:
+  - PER
+  landscapes:
+  - PER-PCL
+  bbox:
+  - -81.34
+  - -18.35
+  - -68.69
+  - -0.04
+  resolution:
+    text: One polygon per protected area (legal boundary)
+temporal:
+  text: Current legal boundaries; the most recent area seen on 1 December 2026 was established in June 2025
+  update_frequency: unknown
+license: LicenseRef-source-terms
+license_text: >-
+  No formal licence stated. Viewer terms of use: SERNANP's intellectual property; maps derived from it are allowed
+  if SERNANP is cited as the source; reproduction or modification needs SERNANP's authorisation; no commercial
+  resale.
+access: public
+contact:
+- organization: Servicio Nacional de Áreas Naturales Protegidas por el Estado (SERNANP)
+  roles:
+  - producer
+  - licensor
+  - host
+citation:
+  authors:
+  - organization: Servicio Nacional de Áreas Naturales Protegidas por el Estado (SERNANP)
+  title: Áreas Naturales Protegidas, Áreas de Conservación Regional y Áreas de Conservación Privada [servicio de mapas]
+  publisher: SERNANP
+  text: >-
+    SERNANP (no date) Áreas Naturales Protegidas, Áreas de Conservación Regional y Áreas de Conservación Privada
+    [Map service]. Lima: Servicio Nacional de Áreas Naturales Protegidas por el Estado.
+data:
+- name: ArcGIS REST map service peru_sernanp_0102 (4 layers, WGS84)
+  locations:
+  - url: https://geoservicios.sernanp.gob.pe/arcgis/rest/services/base_fisica/peru_sernanp_0102/MapServer
+  access_method: service
+  kind: vector
+  geometry_type: polygon
+  service:
+    type: arcgis-rest
+    layers:
+    - 0 ANP de Administracion Nacional Definitiva
+    - 1 ANP de Administracion Nacional Transitoria
+    - 2 Area de Conservacion Regional
+    - 3 Area de Conservacion Privada
+- name: SERNANP viewer (GEO ANP)
+  locations:
+  - url: https://geo.sernanp.gob.pe/visorsernanp/
+  access_method: landing_page
+  kind: vector
+  geometry_type: polygon
+note: >-
+  The legal area is in the fields ending in _suleg and the legal act in the fields ending in _balec; the service
+  does not state the unit of the area (hectares assumed). The legal area is for each protected area as a whole: an
+  area that crosses district or province lines, such as Cordillera Azul National Park, has to be cut to the area of
+  interest. SERFOR conservation concessions and local forests are not in these layers.
