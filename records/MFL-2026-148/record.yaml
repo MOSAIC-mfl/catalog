@@ -1,0 +1,77 @@
+# MOSAIC record (standard v0.2). A data source of the Pucallpa-Ucayali knowledge hub (its forest figures), registered 2026-12-03 from the file itself (Bosque_y_perdida_de_bosques_por_Distrito_al_2025.xlsx, sheet Distritos_2025), which the AoW5 Peru team sent on 2 December 2026. The GEOBOSQUES downloads page could not be opened from here (its security service blocks access), so the file's direct link is not given.
+schema_version: 0.2.0
+id: MFL-2026-148
+title: Forest, non-forest and forest loss by district, 2000-2025 (GEOBOSQUES table)
+description: >-
+  'Bosque - No bosque y pérdida de bosque 2000 - 2025 por distritos', a table for the humid Amazon forest of Peru
+  distributed through MINAM's GEOBOSQUES. For each of the 410 districts with humid Amazon forest (15 departments,
+  78.3 million ha monitored), in hectares: the area without forest in 2000, the forest loss of each year from 2001
+  to 2024, the 2025 loss split into human-caused loss (deforestation) and natural loss, the area of water bodies,
+  and the forest remaining in 2025. Built from the forest/non-forest map of 2000 and the forest-loss map 2001-2025
+  of MINAM (Programa Bosques, PNCBMCC) and MIDAGRI (SERFOR), with INEI's 2025 political boundaries.
+resource_type: dataset
+language:
+- es
+themes:
+- land-cover-land-use
+- pressures-drivers
+keywords:
+- forest loss
+- deforestation
+- forest cover
+- districts
+- bosque húmedo amazónico
+spatial:
+  geography:
+  - PER
+  landscapes:
+  - PER-PCL
+  resolution:
+    text: District (INEI political boundaries 2025, with UBIGEO code)
+temporal:
+  start_date: '2000'
+  end_date: '2025'
+  text: Non-forest in 2000, forest loss each year 2001-2025, forest remaining in 2025
+  update_frequency: unknown
+license: LicenseRef-source-terms
+license_text: >-
+  No licence stated in the file, which names its sources (INEI 2025 political boundaries; MINAM Programa Bosques and
+  MIDAGRI SERFOR forest maps). Free download from GEOBOSQUES; credit the source. The GEOBOSQUES terms of use were
+  not checked by MOSAIC.
+access: public
+contact:
+- organization: Ministerio del Ambiente (MINAM), PNCBMCC
+  roles:
+  - producer
+  - host
+- organization: Servicio Nacional Forestal y de Fauna Silvestre (SERFOR), MIDAGRI
+  roles:
+  - producer
+citation:
+  authors:
+  - organization: Ministerio del Ambiente (MINAM), Programa Bosques (PNCBMCC)
+  - organization: Servicio Nacional Forestal y de Fauna Silvestre (SERFOR), MIDAGRI
+  title: Bosque - No bosque y pérdida de bosque 2000 - 2025 por distritos
+  publisher: MINAM, GEOBOSQUES
+  text: >-
+    MINAM (Programa Bosques) y MIDAGRI (SERFOR). 'Bosque - No bosque y pérdida de bosque 2000 - 2025 por
+    distritos'. Acceso a través de GEOBOSQUES.
+data:
+- name: GEOBOSQUES downloads (download in a browser)
+  locations:
+  - url: https://geobosques.minam.gob.pe/geobosque/view/descargas.php
+  access_method: landing_page
+  kind: tabular
+  description: 'File: Bosque_y_perdida_de_bosques_por_Distrito_al_2025.xlsx (one sheet, Distritos_2025)'
+additional_links:
+- rel: related
+  id: MFL-2026-130
+  title: The national forest map (record of its 2000-2024 edition)
+- rel: related
+  id: MFL-2026-079
+  title: Ucayali forest and loss by province and district, 2001-2024
+note: >-
+  Only the 2025 loss is split into human-caused and natural loss; 2001-2024 has one loss figure per year. The
+  table's own footnote says to count only the human-caused loss when estimating loss over 2001-2025. The MOSAIC
+  knowledge hub for Pucallpa-Ucayali takes its forest figures (forest remaining in Padre Abad province and its
+  districts) from this table.
