@@ -6,7 +6,7 @@ title: Annual deforestation
 description: >-
   Annual forest loss from 2001-2024 in Ucayali, derived from MINAM’s GEOBOSQUES forest monitoring dataset
   and spatially aggregated by provinces and districts. The 2025 update published at source is not yet
-  included in this layer.
+  included in this layer; the 2025 figures by district are in GEOBOSQUES's own district table (MFL-2026-148).
 resource_type: dataset
 themes:
 - pressures-drivers
@@ -54,6 +54,10 @@ data:
   media_type: 'application/x-esri-shapefile'
   file_size: 143.3 MB
   description: 'Files: Ucayali_Annual_Deforestation_2001_2024.shp (complete shapefile set, 8 files)'
+additional_links:
+- rel: related
+  id: MFL-2026-148
+  title: 'Source update to 2025: forest and forest loss by district (GEOBOSQUES table)'
 processing:
 - id: source
   description: Annual forest loss 2001-2024 from MINAM's GEOBOSQUES forest monitoring.
@@ -65,5 +69,5 @@ processing:
     Clipped to the Ucayali department and aggregated by province and district by Alliance Bioversity-CIAT,
     with simple GIS operations (dissolve, merge) where needed.
 created: '2026-09-15'
-updated: '2026-12-02'
+updated: '2026-12-03'
 source_updated: '2026'
