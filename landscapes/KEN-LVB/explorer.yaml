@@ -5,32 +5,31 @@ title: Lake Victoria Basin Explorer
 tagline: Terrain, flood hazard, rainfall, drought, population and tree-cover change · 1981–2026
 data:
   roots:
-    site: https://anaguilarar.github.io/mosaic-lake-victoria/data/
     hf: https://huggingface.co/datasets/MOSAIC-CGIAR/mosaic-lake-victoria/resolve/main/
   default_root: hf
   routes:
   - prefix: meta/
-    root: site
+    root: hf
   - prefix: series/
-    root: site
+    root: hf
   - prefix: vectors/
-    root: site
+    root: hf
   - prefix: figures/
-    root: site
+    root: hf
   - prefix: fonts/
-    root: site
+    root: hf
   - prefix: climate/
-    root: site
+    root: hf
   - prefix: fire/
-    root: site
+    root: hf
   - path: query/flood_query_100m.tif
-    root: site
+    root: hf
   - path: tiles/s2_rgb.pmtiles
-    root: site
+    root: hf
   - path: tiles/osm_basemap.pmtiles
-    root: site
+    root: hf
   - path: tiles/terrain.pmtiles
-    root: site
+    root: hf
   withheld:
   - vectors/basin.geojson
   - vectors/basin_mask.geojson
